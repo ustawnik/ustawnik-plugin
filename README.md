@@ -9,14 +9,16 @@ Z Ustawnikiem Claude pracuje na tekście polskich przepisów podatkowych i rachu
 podatki dochodowe CIT i PIT, rachunkowość, Ordynację podatkową i KSeF zawierają dokładny przepis, datę stanu prawnego i link
 do oficjalnego źródła.
 
-Zakres: ustawa o VAT, ustawy o CIT i PIT, ustawa o rachunkowości, Ordynacja podatkowa, rozporządzenia w sprawie KSeF,
-dokumentacja KSeF 2.0 ze strukturą faktury FA(3) i interpretacje podatkowe KIS.
+Zakres: ustawy o VAT, PIT, CIT i o zryczałtowanym podatku dochodowym, ustawa o rachunkowości, Ordynacja podatkowa,
+ustawa o systemie ubezpieczeń społecznych, ustawa o świadczeniach opieki zdrowotnej, ustawa zasiłkowa, Prawo przedsiębiorców,
+rozporządzenia w sprawie KSeF, dokumentacja KSeF 2.0 ze strukturą faktury FA(3) i interpretacje podatkowe KIS. Listę aktów
+z datami stanu prawnego zwraca narzędzie `list_acts`.
 
 Co Claude może zrobić z Ustawnikiem:
 
-- przytoczyć przepis słowo w słowo, w brzmieniu obowiązującym w wybranym dniu;
+- przytoczyć przepis słowo w słowo, z datą stanu prawnego tekstu i notą o zmianach, których tekst jeszcze nie uwzględnia;
 - przeszukać ustawy podatkowe, dokumentację KSeF 2.0, strukturę faktury FA(3) i interpretacje podatkowe KIS (EUREKA);
-- sprawdzić, czy faktura jest zgodna ze strukturą FA(3) i art. 106e ustawy o VAT, zanim trafi do KSeF;
+- sprawdzić, czy faktura jest zgodna ze strukturą FA(3) oraz art. 106e i 106j ustawy o VAT, zanim trafi do KSeF;
 - policzyć terminy ustawowe, na przykład na złożenie JPK_V7 (JPK VAT) i zapłatę VAT, z uwzględnieniem weekendów i świąt.
 
 Ustawnik powstał dla biur rachunkowych, które prowadzą księgowość klientów. Nie udziela porad podatkowych: każda odpowiedź ma źródło i datę, a decyzję podejmuje
@@ -27,7 +29,7 @@ księgowy. Wszystkie narzędzia tylko odczytują dane. Korzystanie jest bezpłat
 - **Konektor** do serwera Ustawnika pod adresem `https://mcp.ustawnik.com/mcp`.
 - **Trzy skille**, czyli instrukcje dla Claude: jak korzystać z narzędzi Ustawnika i jak pokazać wynik.
   - `przepis-na-dzien`: dosłowne brzmienie przepisu i stan prawny, z którego pochodzi tekst;
-  - `weryfikacja-faktury-ksef`: kontrola faktury sprzedaży względem struktury FA(3) i art. 106e ustawy o VAT, z podstawą prawną
+  - `weryfikacja-faktury-ksef`: kontrola faktury sprzedaży względem struktury FA(3) oraz art. 106e i 106j ustawy o VAT, z podstawą prawną
     każdego ustalenia;
   - `interpretacje-kis`: interpretacje KIS podobne do opisanej sprawy, z sygnaturą, datą i statusem.
 
@@ -59,7 +61,7 @@ Pliki tego repozytorium są na licencji MIT (plik `LICENSE`). Korzystanie z serw
 Ustawnik gives Claude the text of Polish tax and accounting law, quoted word for word with the legal-state date and a link to the
 official source. It is built for accounting and bookkeeping offices in Poland and does not give tax advice. The plugin bundles the Ustawnik remote MCP
 server (`https://mcp.ustawnik.com/mcp`, OAuth sign-in with a Google account) and three skills written in Polish: the wording of
-a provision on a given date, an invoice check against the FA(3) structure and Art. 106e of the VAT Act, and KIS tax rulings. The
+a provision on a given date, an invoice check against the FA(3) structure and Arts. 106e and 106j of the VAT Act, and KIS tax rulings. The
 plugin runs nothing on your computer. Claude sends the server only tool arguments: a question, a provision number, a date,
 a period or invoice fields. All tools are read-only. Free, with a daily limit of calls per account. Privacy policy:
 https://ustawnik.com/polityka-prywatnosci.

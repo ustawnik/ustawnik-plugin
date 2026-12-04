@@ -21,9 +21,10 @@ on pochodzi. Nie zawiera treści prawa. Brzmienie przepisów, kwoty, stawki i te
    ciągły zakres punktów („pkt 7–12”) też. Lista punktów („pkt 3 i 5”) to osobne wywołania, po jednym na punkt.
 3. **Pytanie tematyczne → `search_regulation`.** Podaj `query`, w polu `sources` wartość `akt` (same akty prawne), a gdy pytanie
    dotyczy jednego aktu, także `acts`. Podaj ten sam `as_of_date`. Potem wywołaj `get_provision`, żeby dostać pełny, dosłowny tekst
-   jednostki: w polu `unit` podaj `unit_key` wybranego wyniku, a w polu `act` nazwę aktu z jego `citation`.
-4. **Sprawdź, co wróciło.** Porównaj `citation` wyniku z tym, o co pytał użytkownik. Podaj `legal_status_date`: to jest stan prawny
-   zwróconego tekstu.
+   jednostki: w polu `unit` podaj `unit_key` wybranego wyniku, w polu `act` nazwę aktu z jego `citation_markdown`, a w polu
+   `as_of_date` tę samą datę co w wyszukiwaniu.
+4. **Sprawdź, co wróciło.** Porównaj `citation` wyniku `get_provision` z tym, o co pytał użytkownik. Podaj `legal_status_date`:
+   to jest stan prawny zwróconego tekstu. W wyniku `search_regulation` cytat i datę stanu prawnego podaje `citation_markdown`.
 
 ## Jak czytać wynik
 
@@ -36,9 +37,9 @@ on pochodzi. Nie zawiera treści prawa. Brzmienie przepisów, kwoty, stawki i te
 - Punktu albo litery, których nie ma w jednostce, serwer nie zastępuje ustępem: odpowiedzią jest błąd `UNIT_NOT_FOUND` (zobacz niżej).
 - `unit_status` o wartości `uchylony` albo `pominięty` znaczy, że jednostka nie jest obowiązującym przepisem. Napisz to wprost.
   Nie podstawiaj innego przepisu.
-- W `search_regulation` pole `match` mówi, skąd jest wynik: `exact_citation` (dokładnie cytowana jednostka), `exact_citation_parent`
-  (jednostka nadrzędna, z polem `requested`) albo `search` (zwykły wynik rankingu). Wynik `search` nie jest potwierdzeniem, że to
-  ten przepis, o który pytał użytkownik.
+- W `search_regulation` tylko wynik dokładny ma pole `match`: `exact_citation` (dokładnie cytowana jednostka) albo
+  `exact_citation_parent` (jednostka nadrzędna, z polem `requested`). Wynik bez `match` to zwykły wynik rankingu. Nie jest on
+  potwierdzeniem, że to ten przepis, o który pytał użytkownik.
 - `children` w `get_provision` to lista jednostek podrzędnych. Użyj jej, gdy użytkownik chce konkretny ustęp artykułu.
 
 ## Reguła uczciwości o stanie prawnym
@@ -46,10 +47,16 @@ on pochodzi. Nie zawiera treści prawa. Brzmienie przepisów, kwoty, stawki i te
 Korpus może nie mieć wersji aktu, która obowiązywała w dniu zdarzenia. Wynik ma wtedy w `notices` notę typu `version`, a zwrócony
 tekst to najstarsza wersja w korpusie. Taki tekst może być nowszy niż stan prawny w dniu zdarzenia.
 
-- Pokaż notę `version` dosłownie i podaj `legal_status_date`.
+Nota typu `version` ma też drugi przypadek, w wyniku `search_regulation`: korpus nie ma daty stanu prawnego zwróconego tekstu.
+Który to przypadek, mówi tekst noty. Pokaż wtedy notę dosłownie i napisz wprost, że daty stanu prawnego tego tekstu nie ustalono.
+Nie podawaj wtedy żadnej daty stanu prawnego i nie pisz, że tekst obowiązywał w dniu zdarzenia.
+
+- Pokaż notę `version` dosłownie i podaj datę stanu prawnego, gdy wynik ją ma: `legal_status_date` w `get_provision`,
+  `citation_markdown` w `search_regulation`.
 - Napisz wprost, że nie potwierdzasz brzmienia przepisu na dzień zdarzenia.
 - Nie pisz, że w dniu zdarzenia przepis miał zwrócone brzmienie, gdy wynik ma notę `version`.
-- Zakres wersji w korpusie bierz z wyniku (nota `version`, `legal_status_date`) albo z instrukcji serwera i zasobu `pltax://korpus`.
+- Zakres wersji w korpusie bierz z wyniku albo z narzędzia `list_acts`. W wyniku mówi o nim nota `version` i data stanu
+  prawnego: pole `legal_status_date` w `get_provision`, a w `search_regulation` data w `citation_markdown`.
   Nie podawaj go z pamięci: zmienia się po każdej aktualizacji korpusu.
 
 ## Błędy `get_provision`
