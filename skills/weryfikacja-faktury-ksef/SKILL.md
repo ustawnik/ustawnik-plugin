@@ -1,6 +1,6 @@
 ---
 name: "weryfikacja-faktury-ksef"
-description: "Sprawdza fakturę sprzedaży względem schemy FA(3) i art. 106e ustawy o VAT i podaje podstawę prawną każdego ustalenia. Użyj, gdy użytkownik prosi o sprawdzenie, weryfikację albo kontrolę faktury, pyta, czy faktura jest poprawna pod KSeF, albo podaje dane faktury (NIP, daty, stawki, kwoty)."
+description: "Sprawdza fakturę sprzedaży względem schemy FA(3) oraz art. 106e i 106j ustawy o VAT i podaje podstawę prawną każdego ustalenia. Użyj, gdy użytkownik prosi o sprawdzenie, weryfikację albo kontrolę faktury, pyta, czy faktura jest poprawna pod KSeF, albo podaje dane faktury (NIP, daty, stawki, kwoty)."
 metadata:
   pltax-requires-tools: "check_invoice_against_ksef_rules get_provision search_regulation"
 ---
@@ -49,15 +49,7 @@ Brzmienie przepisów, kwoty, stawki i terminy bierz tylko z wyników narzędzi.
 
 ## Czego narzędzie nie sprawdza
 
-Wymień w odpowiedzi te pozycje, które dotyczą faktury użytkownika:
-
-- faktury korygujące i zaliczkowe (poza samą wartością pola `RodzajFaktury`),
-- dostawy wewnątrzwspólnotowe i eksport,
-- mechanizm podzielonej płatności,
-- waluty obce i kursy,
-- procedura marży i załączniki,
-- plik XML i schema XSD (narzędzie nie zastępuje walidacji KSeF),
-- to, czy NIP istnieje i czy podmiot jest czynnym podatnikiem (narzędzie liczy tylko sumę kontrolną).
+Wymień w odpowiedzi wpisy z `not_checked`, które dotyczą faktury użytkownika — także pierwszy (narzędzie nie zastępuje walidacji KSeF).
 
 ## Noty tego zadania
 
