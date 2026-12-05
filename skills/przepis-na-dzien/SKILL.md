@@ -90,6 +90,21 @@ ma też `applies_to` z jego pozycją w `results`.
   to, co mówi nota (na przykład dodaj nazwę aktu), i pokaż ją użytkownikowi.
 - Pozostałe noty (na przykład o wyszukiwaniu tylko po słowach) pokaż dosłownie: mówią, czego wynik może nie zawierać.
 
+## Notatka robocza do sprawy
+
+Gdy użytkownik prosi o notatkę do sprawy klienta, ułóż ją w tej kolejności. Każdą część wypełnij tylko danymi od użytkownika
+i z wyników narzędzi.
+
+1. **Fakty:** pytanie i data zdarzenia od użytkownika. Nie dopisuj danych, których nie podał.
+2. **Sprawdzone:** jednostki pobrane przez `get_provision`, z `as_of_date` wywołania i `legal_status_date` wyniku.
+3. **Niesprawdzone:** przepisy, do których zwrócony tekst odsyła, a których nie pobrano, oraz zmiany, o których mówią noty, a których
+   tekst tej wersji nie zawiera.
+4. **Podstawa:** pełny `citation_markdown` każdego pobranego przepisu.
+5. **Noty:** każdy element `notices` ze wszystkich wywołań użytych w sprawie, nie tylko z ostatniego, bez zmiany sensu. Notę
+   z `applies_to` przypisz do każdego wskazanego elementu wyniku, także do trafienia z dokumentacji KSeF. Dodaj `disclaimer`.
+6. **Do potwierdzenia przez księgowego:** brzmienie na dzień zdarzenia, gdy noty mówią o zmianach, punkty z części „Niesprawdzone”
+   i to, czy przepis dotyczy sprawy klienta.
+
 ## Jak pokazać wynik
 
 - Przy każdym twierdzeniu o prawie podaj `citation` i link `url` z wyniku narzędzia. Gdy wynik ma `citation_markdown`, użyj go.

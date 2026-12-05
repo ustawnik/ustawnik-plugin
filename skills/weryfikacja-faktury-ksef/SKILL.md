@@ -73,6 +73,22 @@ z jego pozycją w `context`.
 - `note`: zastrzeżenie o zakresie kontroli razem z tekstem `disclaimer`. To nie jest element `notices`.
 - Wyniki `get_provision` i `search_regulation` też mają `notices`. Przy błędzie tych narzędzi pokaż użytkownikowi `hint` błędu.
 
+## Notatka robocza do sprawy
+
+Gdy użytkownik prosi o notatkę do sprawy klienta, ułóż ją w tej kolejności. Każdą część wypełnij tylko danymi od użytkownika
+i z wyników narzędzi.
+
+1. **Fakty:** dane faktury od użytkownika, czyli numer, daty, strony i kwoty. Nie dopisuj danych, których nie podał.
+2. **Sprawdzone:** kontrole z `checked` według pola `group` (struktura danych, arytmetyka, reguły podatkowe), z polami
+   z `fields`, gdy kontrola je ma, oraz ustalenia z `findings` z ich `severity`.
+3. **Niesprawdzone:** wpisy z `not_checked`, zawsze z pierwszym (narzędzie nie zastępuje walidacji KSeF), każdy z polami
+   z `fields`, gdy je ma, i z powodem z `reason`. Kontrola może być w obu częściach: w „Sprawdzonych” dla części pól, tu dla reszty.
+4. **Podstawa:** pełny `citation_markdown` każdego przepisu z `context` albo z wyniku `get_provision`.
+5. **Noty:** każdy element `notices` ze wszystkich wywołań użytych w sprawie, nie tylko z ostatniego, bez zmiany sensu. Notę
+   z `applies_to` przypisz do każdego wskazanego elementu wyniku. Dodaj całe pole `note` (zakres kontroli i `disclaimer`).
+6. **Do potwierdzenia przez księgowego:** ustalenia `error` i `warning`, punkty z części „Niesprawdzone” i decyzja, co zrobić
+   z fakturą.
+
 ## Jak pokazać wynik
 
 - Przy każdym twierdzeniu o prawie podaj `citation` i link `url` z wyniku narzędzia. Gdy wynik ma `citation_markdown`, użyj go.
