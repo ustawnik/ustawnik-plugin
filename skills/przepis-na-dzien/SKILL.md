@@ -26,6 +26,17 @@ on pochodzi. Nie zawiera treści prawa. Brzmienie przepisów, kwoty, stawki i te
 4. **Sprawdź, co wróciło.** Porównaj `citation` wyniku `get_provision` z tym, o co pytał użytkownik. Podaj `legal_status_date`:
    to jest stan prawny zwróconego tekstu. W wyniku `search_regulation` cytat i datę stanu prawnego podaje `citation_markdown`.
 
+5. **Sprawdź podstawę, zanim odpowiesz.**
+   - Warunki: przeczytaj `text`, `lead_in`, `closing` i `sibling_units`. Ustal, czy sprawa użytkownika spełnia każdy warunek. Gdy brakuje
+     faktu, zapytaj o niego.
+   - Wyjątki: sprawdź każde zastrzeżenie i wyłączenie w tych samych polach.
+   - Odesłania: znajdź w tekście każde odesłanie, od którego zależy odpowiedź. Przeczytaj ten przepis w `referenced_units` albo
+     `sibling_units`. Gdy jego tekstu tam nie ma, pobierz go przez `get_provision` z tym samym `as_of_date`. Pole `referenced_units`
+     może być niepełne: brak elementu nie znaczy, że tekst do niczego nie odsyła. Przepisów z innych aktów w nim nie ma.
+   - Przypadki: zanim podasz wniosek, sprawdź, w jakim przypadku stosuje się każdy powołany ustęp i czy ustęp z `sibling_units`
+     albo z `referenced_units` (`relation` o wartości „condition”) nie daje innego wyniku.
+   - Gdy przepisu z odesłania nie da się sprawdzić, napisz, którego wniosku przez to nie potwierdzasz.
+
 ## Jak czytać wynik
 
 - `text` w `get_provision` to pełny tekst jednostki albo — gdy wynik ma `lead_in` — tylko cytowany punkt. W `search_regulation` zwykły wynik rankingu może być tylko fragmentem
@@ -40,6 +51,9 @@ on pochodzi. Nie zawiera treści prawa. Brzmienie przepisów, kwoty, stawki i te
 - W `search_regulation` tylko wynik dokładny ma pole `match`: `exact_citation` (dokładnie cytowana jednostka) albo
   `exact_citation_parent` (jednostka nadrzędna, z polem `requested`). Wynik bez `match` to zwykły wynik rankingu. Nie jest on
   potwierdzeniem, że to ten przepis, o który pytał użytkownik.
+- `relation` w `referenced_units` wynika ze słów obok odesłania i nie jest wnioskiem prawnym.
+  O tym, czy to warunek albo wyjątek, decyduje tekst. Sąsiednie jednostki z `sibling_units` nie mają `relation`, choć też mogą
+  być warunkiem albo wyjątkiem.
 - `children` w `get_provision` to lista jednostek podrzędnych. Użyj jej, gdy użytkownik chce konkretny ustęp artykułu.
 
 ## Reguła uczciwości o stanie prawnym
@@ -82,6 +96,9 @@ ma też `applies_to` z jego pozycją w `results`.
 
 - Nota typu `version`: korpus nie ma wersji aktu na `as_of_date`. Zobacz „Reguła uczciwości o stanie prawnym”.
 - Nota typu `act_text`: tekst aktu może nie uwzględniać części zmian albo akt wchodzi w życie etapami. Pokaż każdą.
+- Nota typu `retrieval`: wynik jest niepełny. Pokaż każdą taką notę i ustal z jej treści, czego zabrakło: na przykład tekstu przepisu
+  z odesłania albo wersji aktu w indeksie. Dodatkowe `get_provision` z tym samym `as_of_date` wywołaj tylko wtedy, gdy nota dotyczy
+  brakującego tekstu odesłania i wiadomo, o który przepis chodzi. Nie zgaduj przepisu.
 - Nota typu `point_ambiguous` w `get_provision`: serwer nie umiał wyznaczyć cytowanego punktu bez zgadywania i zwrócił cały tekst
   jednostki. Pokaż notę z jej powodem. Nie wskazuj punktu w tekście samodzielnie: powiedz, że punkt trzeba odczytać w akcie.
 - Nota typu `enumeration_closing` w `get_provision`: po ostatnim punkcie jest tekst, którego serwer nie umie przypisać — może
