@@ -1,7 +1,7 @@
 {
   "name": "ustawnik",
   "displayName": "Ustawnik",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Podatki, VAT, KSeF i księgowość: polskie prawo podatkowe i rachunkowe w oryginalnym brzmieniu, także w wersji obowiązującej w wybranym dniu. Każda odpowiedź ma cytat i link do źródła.",
   "author": { "name": "SS Design", "url": "https://ssdesign.dev" },
   "homepage": "https://ustawnik.com/",

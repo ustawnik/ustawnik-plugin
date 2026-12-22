@@ -69,6 +69,7 @@ Nie podawaj wtedy żadnej daty stanu prawnego i nie pisz, że tekst obowiązywa�
   `citation_markdown` w `search_regulation`.
 - Napisz wprost, że nie potwierdzasz brzmienia przepisu na dzień zdarzenia.
 - Nie pisz, że w dniu zdarzenia przepis miał zwrócone brzmienie, gdy wynik ma notę `version`.
+- Gdy `wording_certainty` nie jest `pewne`, nie pisz, że przepis na pewno miał to brzmienie w dniu zdarzenia.
 - Zakres wersji w korpusie bierz z wyniku albo z narzędzia `list_acts`. W wyniku mówi o nim nota `version` i data stanu
   prawnego: pole `legal_status_date` w `get_provision`, a w `search_regulation` data w `citation_markdown`.
   Nie podawaj go z pamięci: zmienia się po każdej aktualizacji korpusu.
