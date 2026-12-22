@@ -12,8 +12,8 @@ do oficjalnego źródła.
 Zakres: ustawy o VAT, PIT, CIT i o zryczałtowanym podatku dochodowym, ustawa o rachunkowości, Ordynacja podatkowa,
 ustawa o systemie ubezpieczeń społecznych, ustawa o świadczeniach opieki zdrowotnej, ustawa zasiłkowa, Prawo przedsiębiorców,
 rozporządzenia w sprawie KSeF, wystawiania faktur, JPK_V7, kas rejestrujących i zwolnień z kas, podatkowej księgi przychodów
-i rozchodów (KPiR), ewidencji przychodów na ryczałcie i przesyłania ksiąg rachunkowych (JPK), dokumentacja KSeF 2.0 ze strukturą
-faktury FA(3) i interpretacje podatkowe KIS. Listę aktów
+i rozchodów (KPiR), ewidencji przychodów na ryczałcie oraz terminów i zwolnień przy przesyłaniu ksiąg rachunkowych (JPK),
+dokumentacja KSeF 2.0 ze strukturą faktury FA(3) i interpretacje podatkowe KIS. Listę aktów
 z datami stanu prawnego zwraca narzędzie `list_acts`.
 
 Co Claude może zrobić z Ustawnikiem:
@@ -21,7 +21,8 @@ Co Claude może zrobić z Ustawnikiem:
 - przytoczyć przepis słowo w słowo, z datą stanu prawnego tekstu i notą o zmianach, których tekst jeszcze nie uwzględnia;
 - przeszukać ustawy podatkowe, dokumentację KSeF 2.0, strukturę faktury FA(3) i interpretacje podatkowe KIS (EUREKA);
 - sprawdzić, czy faktura jest zgodna ze strukturą FA(3) oraz art. 106e i 106j ustawy o VAT, zanim trafi do KSeF;
-- policzyć terminy ustawowe, na przykład na złożenie JPK_V7 (JPK VAT) i zapłatę VAT, z uwzględnieniem weekendów i świąt.
+- policzyć terminy ustawowe, na przykład na złożenie JPK_V7 (JPK VAT) i zapłatę VAT, z uwzględnieniem weekendów i świąt;
+- sprawdzić średni kurs NBP z tabeli A.
 
 Ustawnik powstał dla biur rachunkowych, które prowadzą księgowość klientów. Nie udziela porad podatkowych: każda odpowiedź ma źródło i datę, a decyzję podejmuje
 księgowy. Wszystkie narzędzia tylko odczytują dane. Korzystanie jest bezpłatne, z dziennym limitem wywołań na konto.
